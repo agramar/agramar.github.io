@@ -1,45 +1,31 @@
-# Agramar Github Page [![Build Status](https://travis-ci.org/agramar/agramar.github.io.svg?branch=master)](https://travis-ci.org/agramar/agramar.github.io)
+# agramar.github.io
 
-## Introduction
-Welcome! Agramar Github Page
+개인 포트폴리오 사이트입니다. [Astro](https://astro.build)로 만들고 GitHub Pages로 배포합니다.
 
-This page made by Jekyll Template based on [Lanyon](https://github.com/poole/lanyon).
+## 개발
 
-## Posting Guide
-- 포스팅 파일 양식 : YYYY-MM-DD-Title.md
-
-- 태그 사용법
-```
-tags: 
-- tag1
-- tag2
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # dist/ 에 정적 파일 생성
+npm run preview  # 빌드 결과 미리보기
 ```
 
-- 이미지 작성 예
-````
-![AltText](/public/img/이미지경로)
-````
-![AltText](public/img/main.jpg)
+## 내용 수정
 
-- 테이블 작성 예
+| 무엇을 | 어디서 |
+|---|---|
+| 이름, 소개, 기술 스택, 링크 | `src/data/profile.ts` → `profile` |
+| 경력 | `src/data/profile.ts` → `experience` |
+| 프로젝트 | `src/data/profile.ts` → `projects` |
+| 블로그 글 | `src/content/blog/*.md` (작성법: `src/content/blog/README.md.txt`) |
+| 색상, 폰트 | `src/styles/global.css` 의 CSS 변수 |
 
-```markdown
-|구분           |RDD          |DataFrame    |DataSet  |
-|:-------------:|:-----------:|:-----------:|:-------:|
-|성능           |비교적 느림  |빠름         |빠름     |
-|메모리 관리    |누수 존재    |최적화       |최적화   |
-|Type-safety    |보장         |보장되지않음 |보장     |
-|분석확장성     |유연함       |제한적       |유연함   |
-```
-|구분           |RDD          |DataFrame    |DataSet  |
-|:-------------:|:-----------:|:-----------:|:-------:|
-|성능           |비교적 느림  |빠름         |빠름     |
-|메모리 관리    |누수 존재    |최적화       |최적화   |
-|Type-safety    |보장         |보장되지않음 |보장     |
-|분석확장성     |유연함       |제한적       |유연함   |
+## 배포
+
+`master`에 푸시하면 `.github/workflows/deploy.yml`이 빌드해서 GitHub Pages에 배포합니다.
+처음 한 번은 저장소 **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 바꿔야 합니다.
 
 ## License
-Open sourced under the [MIT license](LICENSE).
 
-## Font License
-[D2Coding](https://github.com/naver/d2codingfont/wiki/Open-Font-License) under the [Open Font License](https://github.com/naver/d2codingfont/wiki/Open-Font-License)
+[MIT](LICENSE)
