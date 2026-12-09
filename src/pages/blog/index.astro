@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title="블로그" description="기술 글 모음">
+  <section>
+    <h1>블로그</h1>
+    <p class="muted">개발하며 배우고 정리한 것들.</p>
+    <PostList posts={posts} />
+  </section>
+</Base>
+
+<style>
+  h1 {
+    font-size: 36px;
+    margin: 0 0 4px;
+  }
+  .muted {
+    margin: 0 0 32px;
+  }
+</style>
