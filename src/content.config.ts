@@ -13,4 +13,34 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+export const platforms = ['iOS', 'Android', 'Web', 'macOS', 'Windows', 'Linux', 'CLI'] as const;
+export const statusLabel = { live: '출시', beta: '베타', wip: '개발 중', archived: '종료' } as const;
+
+const apps = defineCollection({
+  // 앱 하나 = 폴더 하나: src/content/apps/<slug>/index.md (+ 이미지 파일)
+  loader: glob({ pattern: '**/index.{md,mdx}', base: './src/content/apps', generateId: ({ entry }) => entry.split('/')[0] }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      tagline: z.string(),
+      icon: image().optional(),
+      screenshots: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      platforms: z.array(z.enum(platforms)).default([]),
+      status: z.enum(['live', 'beta', 'wip', 'archived']).default('live'),
+      stack: z.array(z.string()).default([]),
+      links: z
+        .object({
+          web: z.url().optional(),
+          appStore: z.url().optional(),
+          playStore: z.url().optional(),
+          download: z.url().optional(),
+          github: z.url().optional(),
+        })
+        .default({}),
+      date: z.coerce.date(),
+      featured: z.boolean().default(false),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { blog, apps };

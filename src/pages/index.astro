@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
+import AppCard from '../components/AppCard.astro';
 import { profile, experience, projects } from '../data/profile';
-import { getPosts } from '../lib/posts';
+import { getApps, getPosts } from '../lib/content';
 
 const recent = (await getPosts()).slice(0, 5);
+const apps = (await getApps()).slice(0, 4);
 ---
 
 <Base>
@@ -74,6 +76,24 @@ const recent = (await getPosts()).slice(0, 5);
       }
     </ol>
   </section>
+
+  {
+    apps.length > 0 && (
+      <section id="apps">
+        <div class="section-head">
+          <h2 class="section-title">Apps</h2>
+          <a class="more" href="/apps/">
+            전체 앱 →
+          </a>
+        </div>
+        <div class="app-grid">
+          {apps.map((app) => (
+            <AppCard app={app} />
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   <section id="projects">
     <h2 class="section-title">Projects</h2>
@@ -217,6 +237,17 @@ const recent = (await getPosts()).slice(0, 5);
     margin: 0 0 14px;
     padding-left: 18px;
     color: var(--muted);
+  }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 400px) {
+    .app-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .projects {

@@ -18,6 +18,7 @@ npm run preview  # 빌드 결과 미리보기
 | 이름, 소개, 기술 스택, 링크 | `src/data/profile.ts` → `profile` |
 | 경력 | `src/data/profile.ts` → `experience` |
 | 프로젝트 | `src/data/profile.ts` → `projects` |
+| 앱 전시 | `src/content/apps/<앱이름>/index.md` + 아이콘·스크린샷 이미지 (`example-app` 폴더를 복사해서 시작) |
 | 블로그 글 | `src/content/blog/*.md` (작성법: `src/content/blog/README.md.txt`) |
 | 색상, 폰트 | `src/styles/global.css` 의 CSS 변수 |
 

@@ -1,0 +1,83 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { statusLabel } from '../content.config';
+import AppIcon from './AppIcon.astro';
+
+interface Props {
+  app: CollectionEntry<'apps'>;
+}
+
+const { app } = Astro.props;
+const { title, tagline, icon, platforms, status, draft } = app.data;
+---
+
+<a class="app-card" href={`/apps/${app.id}/`}>
+  <AppIcon icon={icon} title={title} />
+  <div class="body">
+    <div class="head">
+      <h3>{title}</h3>
+      {status !== 'live' && <span class={`status ${status}`}>{statusLabel[status]}</span>}
+      {draft && <span class="status draft">초안</span>}
+    </div>
+    <p>{tagline}</p>
+    {platforms.length > 0 && <p class="platforms">{platforms.join(' · ')}</p>}
+  </div>
+</a>
+
+<style>
+  .app-card {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .app-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .body {
+    min-width: 0;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  h3 {
+    font-size: 17px;
+    margin: 0;
+  }
+  p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .platforms {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    margin-top: 10px;
+  }
+  .status {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .status.wip,
+  .status.draft {
+    background: color-mix(in srgb, #e5a50a 18%, transparent);
+    color: #b7791f;
+  }
+  .status.archived {
+    background: var(--line);
+    color: var(--muted);
+  }
+</style>
