@@ -1,5 +1,5 @@
 ---
-# 샘플 앱 (draft: true → 개발 서버에서만 보임)
+# 샘플 앱
 title: 가계부 대시보드
 tagline: 카드·계좌 내역 CSV를 올리면 소비 패턴을 한눈에 보여 주는 데스크톱 앱
 icon: ./icon.svg
@@ -15,7 +15,7 @@ links:
   github: https://github.com/agramar
 date: 2026-10-02
 featured: false
-draft: true
+draft: false
 ---
 
 ## 소개

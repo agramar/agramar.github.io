@@ -1,5 +1,5 @@
 ---
-# 샘플 앱 (draft: true → 개발 서버에서만 보임). 아이콘·스크린샷이 없을 때 어떻게 보이는지 확인용
+# 샘플 앱. 아이콘·스크린샷이 없을 때 어떻게 보이는지 확인용
 title: 여행 일정 플래너
 tagline: 여행지 리뷰 API를 활용한 일정 추천 웹앱
 platforms: [Web]
@@ -8,7 +8,7 @@ stack: [Java, Spring MVC, jQuery]
 links:
   github: https://github.com/agramar
 date: 2017-09-01
-draft: true
+draft: false
 ---
 
 ## 소개

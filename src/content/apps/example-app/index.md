@@ -1,5 +1,5 @@
 ---
-# 예시 앱입니다. draft: true 라서 개발 서버(npm run dev)에서만 보이고 배포 사이트에는 나오지 않습니다.
+# 예시 앱입니다. draft: true 로 바꾸면 개발 서버에서만 보이고 배포 사이트에서는 숨겨집니다.
 # 이 폴더를 복사해서 폴더 이름(= URL)과 내용을 바꾸면 새 앱이 됩니다.
 title: 예시 앱
 tagline: 한 줄로 이 앱이 무엇인지 설명합니다.
@@ -22,7 +22,7 @@ links:                        # 있는 것만 적으면 버튼으로 표시됩�
   # download: https://github.com/agramar/<repo>/releases/latest
 date: 2026-12-01
 featured: true                # true면 목록과 홈에서 맨 앞에 표시
-draft: true
+draft: false
 ---
 
 ## 소개
