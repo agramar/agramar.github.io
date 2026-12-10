@@ -1,10 +1,10 @@
 ---
-# 샘플 글 (draft: true → 개발 서버에서만 보임)
+# 샘플 글
 title: Jekyll 블로그를 Astro 포트폴리오로 옮긴 이야기
 description: 8년 된 블로그를 버리고 새로 만들면서 내린 결정들
 date: 2026-12-10
 tags: [Astro, Jekyll, GitHub Pages]
-draft: true
+draft: false
 ---
 
 2017년부터 쓰던 Jekyll 블로그를 정리하고, Astro로 포트폴리오 사이트를 새로 만들었습니다.

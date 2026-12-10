@@ -1,5 +1,5 @@
 ---
-# 샘플 앱 (draft: true → 개발 서버에서만 보임)
+# 샘플 앱
 title: memo
 tagline: 터미널에서 바로 쓰고 찾는 초경량 메모 CLI
 icon: ./icon.svg
@@ -14,7 +14,7 @@ links:
   download: https://github.com/agramar
 date: 2025-08-14
 featured: false
-draft: true
+draft: false
 ---
 
 ## 소개
