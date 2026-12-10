@@ -77,24 +77,6 @@ const apps = (await getApps()).slice(0, 4);
     </ol>
   </section>
 
-  {
-    apps.length > 0 && (
-      <section id="apps">
-        <div class="section-head">
-          <h2 class="section-title">Apps</h2>
-          <a class="more" href="/apps/">
-            전체 앱 →
-          </a>
-        </div>
-        <div class="app-grid">
-          {apps.map((app) => (
-            <AppCard app={app} />
-          ))}
-        </div>
-      </section>
-    )
-  }
-
   <section id="projects">
     <h2 class="section-title">Projects</h2>
     <div class="projects">
@@ -123,6 +105,24 @@ const apps = (await getApps()).slice(0, 4);
       }
     </div>
   </section>
+
+  {
+    apps.length > 0 && (
+      <section id="apps">
+        <div class="section-head">
+          <h2 class="section-title">Apps</h2>
+          <a class="more" href="/apps/">
+            전체 앱 →
+          </a>
+        </div>
+        <div class="app-grid">
+          {apps.map((app) => (
+            <AppCard app={app} />
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   <section id="writing">
     <div class="section-head">
