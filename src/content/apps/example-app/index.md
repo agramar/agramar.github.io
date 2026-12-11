@@ -3,6 +3,7 @@
 # 이 폴더를 복사해서 폴더 이름(= URL)과 내용을 바꾸면 새 앱이 됩니다.
 title: 예시 앱
 tagline: 한 줄로 이 앱이 무엇인지 설명합니다.
+category: 생산성          # 앱 목록의 분류 버튼 (없으면 "기타")
 icon: ./icon.svg              # 정사각형 PNG/JPG/SVG (선택, 없으면 첫 글자로 대체)
 screenshots:                  # 같은 폴더의 이미지, 위에서부터 순서대로 표시 (선택)
   - src: ./screen-1.svg

@@ -1,0 +1,55 @@
+---
+import AppCard from './AppCard.astro';
+import CategoryNav from './CategoryNav.astro';
+import { getApps, getCategories, categorySlug } from '../lib/content';
+
+interface Props {
+  /** 선택된 카테고리 슬러그. 없으면 전체 앱 */
+  category?: string;
+}
+
+const { category } = Astro.props;
+const all = await getApps();
+const categories = getCategories(all);
+const apps = category ? all.filter((a) => categorySlug(a.data.category) === category) : all;
+const current = categories.find((c) => c.slug === category);
+---
+
+<section>
+  <h1>{current ? current.name : '앱'}</h1>
+  <p class="lead muted">
+    {current ? `${current.name} 카테고리의 앱 ${current.count}개` : '직접 기획하고 만든 애플리케이션들.'}
+  </p>
+  {categories.length > 0 && <CategoryNav base="/apps/" categories={categories} total={all.length} active={category} />}
+  {
+    apps.length === 0 ? (
+      <p class="muted">아직 등록된 앱이 없습니다.</p>
+    ) : (
+      <div class="app-grid">
+        {apps.map((app) => (
+          <AppCard app={app} />
+        ))}
+      </div>
+    )
+  }
+</section>
+
+<style>
+  h1 {
+    font-size: 36px;
+    margin: 0 0 4px;
+  }
+  .lead {
+    margin: 0 0 28px;
+  }
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 400px) {
+    .app-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

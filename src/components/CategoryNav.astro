@@ -4,20 +4,22 @@ import type { Category } from '../lib/content';
 interface Props {
   categories: Category[];
   total: number;
+  /** 목록 페이지 경로. 예) "/blog/" */
+  base: string;
   /** 현재 선택된 카테고리 슬러그. 없으면 "전체" */
   active?: string;
 }
 
-const { categories, total, active } = Astro.props;
+const { categories, total, base, active } = Astro.props;
 ---
 
 <nav class="category-nav" aria-label="카테고리">
-  <a href="/blog/" aria-current={active ? undefined : 'page'}>
+  <a href={base} aria-current={active ? undefined : 'page'}>
     전체 <span class="count">{total}</span>
   </a>
   {
     categories.map((c) => (
-      <a href={`/blog/category/${c.slug}/`} aria-current={active === c.slug ? 'page' : undefined}>
+      <a href={`${base}category/${c.slug}/`} aria-current={active === c.slug ? 'page' : undefined}>
         {c.name} <span class="count">{c.count}</span>
       </a>
     ))

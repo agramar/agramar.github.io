@@ -24,6 +24,7 @@ const apps = defineCollection({
     z.object({
       title: z.string(),
       tagline: z.string(),
+      category: z.string().default('기타'),
       icon: image().optional(),
       screenshots: z.array(z.object({ src: image(), alt: z.string() })).default([]),
       platforms: z.array(z.enum(platforms)).default([]),

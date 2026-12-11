@@ -2,6 +2,7 @@
 # 샘플 앱
 title: 가계부 대시보드
 tagline: 카드·계좌 내역 CSV를 올리면 소비 패턴을 한눈에 보여 주는 데스크톱 앱
+category: 생활
 icon: ./icon.svg
 screenshots:
   - src: ./screen-1.svg
