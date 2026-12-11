@@ -20,7 +20,7 @@ const current = categories.find((c) => c.slug === category);
   <p class="lead muted">
     {current ? `${current.name} 카테고리의 글 ${current.count}편` : '개발하며 배우고 정리한 것들.'}
   </p>
-  {categories.length > 0 && <CategoryNav categories={categories} total={all.length} active={category} />}
+  {categories.length > 0 && <CategoryNav base="/blog/" categories={categories} total={all.length} active={category} />}
   <PostList posts={posts} />
 </section>
 

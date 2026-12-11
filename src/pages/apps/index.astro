@@ -1,45 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import AppCard from '../../components/AppCard.astro';
-import { getApps } from '../../lib/content';
-
-const apps = await getApps();
+import AppIndex from '../../components/AppIndex.astro';
 ---
 
 <Base title="앱" description="직접 만든 애플리케이션 모음">
-  <section>
-    <h1>앱</h1>
-    <p class="lead muted">직접 기획하고 만든 애플리케이션들.</p>
-    {
-      apps.length === 0 ? (
-        <p class="muted">아직 등록된 앱이 없습니다.</p>
-      ) : (
-        <div class="app-grid">
-          {apps.map((app) => (
-            <AppCard app={app} />
-          ))}
-        </div>
-      )
-    }
-  </section>
+  <AppIndex />
 </Base>
-
-<style>
-  h1 {
-    font-size: 36px;
-    margin: 0 0 4px;
-  }
-  .lead {
-    margin: 0 0 32px;
-  }
-  .app-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 16px;
-  }
-  @media (max-width: 400px) {
-    .app-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

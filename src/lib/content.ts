@@ -21,10 +21,10 @@ export function categorySlug(name: string) {
 
 export type Category = { name: string; slug: string; count: number };
 
-/** 글 목록에서 카테고리를 모아 글이 많은 순(같으면 이름순)으로 반환합니다. */
-export function getCategories(posts: Awaited<ReturnType<typeof getPosts>>): Category[] {
+/** 글·앱 목록에서 카테고리를 모아 항목이 많은 순(같으면 이름순)으로 반환합니다. */
+export function getCategories(entries: { data: { category: string } }[]): Category[] {
   const map = new Map<string, Category>();
-  for (const { data } of posts) {
+  for (const { data } of entries) {
     const slug = categorySlug(data.category);
     const c = map.get(slug) ?? { name: data.category, slug, count: 0 };
     c.count++;

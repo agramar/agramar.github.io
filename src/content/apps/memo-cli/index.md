@@ -2,6 +2,7 @@
 # 샘플 앱
 title: memo
 tagline: 터미널에서 바로 쓰고 찾는 초경량 메모 CLI
+category: 개발 도구
 icon: ./icon.svg
 screenshots:
   - src: ./terminal.svg
