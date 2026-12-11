@@ -13,3 +13,22 @@ export async function getApps() {
     (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.date.valueOf() - a.data.date.valueOf(),
   );
 }
+
+/** 카테고리 이름을 URL용 슬러그로 바꿉니다. 예) "Dev Log" → "dev-log" */
+export function categorySlug(name: string) {
+  return name.trim().toLowerCase().replace(/\s+/g, '-');
+}
+
+export type Category = { name: string; slug: string; count: number };
+
+/** 글 목록에서 카테고리를 모아 글이 많은 순(같으면 이름순)으로 반환합니다. */
+export function getCategories(posts: Awaited<ReturnType<typeof getPosts>>): Category[] {
+  const map = new Map<string, Category>();
+  for (const { data } of posts) {
+    const slug = categorySlug(data.category);
+    const c = map.get(slug) ?? { name: data.category, slug, count: 0 };
+    c.count++;
+    map.set(slug, c);
+  }
+  return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}

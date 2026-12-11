@@ -1,0 +1,35 @@
+---
+import PostList from './PostList.astro';
+import CategoryNav from './CategoryNav.astro';
+import { getPosts, getCategories, categorySlug } from '../lib/content';
+
+interface Props {
+  /** 선택된 카테고리 슬러그. 없으면 전체 글 */
+  category?: string;
+}
+
+const { category } = Astro.props;
+const all = await getPosts();
+const categories = getCategories(all);
+const posts = category ? all.filter((p) => categorySlug(p.data.category) === category) : all;
+const current = categories.find((c) => c.slug === category);
+---
+
+<section>
+  <h1>{current ? current.name : '블로그'}</h1>
+  <p class="lead muted">
+    {current ? `${current.name} 카테고리의 글 ${current.count}편` : '개발하며 배우고 정리한 것들.'}
+  </p>
+  {categories.length > 0 && <CategoryNav categories={categories} total={all.length} active={category} />}
+  <PostList posts={posts} />
+</section>
+
+<style>
+  h1 {
+    font-size: 36px;
+    margin: 0 0 4px;
+  }
+  .lead {
+    margin: 0 0 28px;
+  }
+</style>

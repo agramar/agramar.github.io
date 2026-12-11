@@ -3,6 +3,7 @@
 title: 마크다운 스타일 가이드
 description: 이 블로그에서 쓸 수 있는 마크다운 요소와 실제로 보이는 모습
 date: 2026-11-01
+category: Guide
 tags: [Markdown, Guide]
 draft: false
 ---

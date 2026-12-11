@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BlogIndex from '../../../components/BlogIndex.astro';
+import { getPosts, getCategories } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const categories = getCategories(await getPosts());
+  return categories.map((c) => ({ params: { category: c.slug }, props: { name: c.name } }));
+}
+
+const { category } = Astro.params;
+const { name } = Astro.props;
+---
+
+<Base title={`${name} · 블로그`} description={`${name} 카테고리의 글`}>
+  <BlogIndex category={category} />
+</Base>

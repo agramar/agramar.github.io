@@ -3,6 +3,7 @@
 title: '@Transactional 전파 옵션 한 번에 정리하기'
 description: REQUIRED와 REQUIRES_NEW의 차이, 그리고 자주 하는 실수
 date: 2026-11-20
+category: Backend
 tags: [Spring, Java, Transaction]
 draft: false
 ---

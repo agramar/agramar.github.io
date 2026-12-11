@@ -1,0 +1,60 @@
+---
+import type { Category } from '../lib/content';
+
+interface Props {
+  categories: Category[];
+  total: number;
+  /** 현재 선택된 카테고리 슬러그. 없으면 "전체" */
+  active?: string;
+}
+
+const { categories, total, active } = Astro.props;
+---
+
+<nav class="category-nav" aria-label="카테고리">
+  <a href="/blog/" aria-current={active ? undefined : 'page'}>
+    전체 <span class="count">{total}</span>
+  </a>
+  {
+    categories.map((c) => (
+      <a href={`/blog/category/${c.slug}/`} aria-current={active === c.slug ? 'page' : undefined}>
+        {c.name} <span class="count">{c.count}</span>
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 14.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  a:hover {
+    border-color: var(--accent);
+  }
+  a[aria-current='page'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .count {
+    font-family: var(--mono);
+    font-size: 12px;
+    opacity: 0.65;
+  }
+</style>
