@@ -3,6 +3,7 @@
 title: Jekyll 블로그를 Astro 포트폴리오로 옮긴 이야기
 description: 8년 된 블로그를 버리고 새로 만들면서 내린 결정들
 date: 2026-12-10
+category: Dev Log
 tags: [Astro, Jekyll, GitHub Pages]
 draft: false
 ---

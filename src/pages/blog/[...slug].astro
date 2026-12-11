@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getPosts } from '../../lib/content';
+import { getPosts, categorySlug } from '../../lib/content';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -20,7 +20,11 @@ const date = post.data.date.toLocaleDateString('ko-KR', {
 <Base title={post.data.title} description={post.data.description}>
   <article>
     <header>
-      <a class="back" href="/blog/">← 블로그</a>
+      <nav class="crumbs">
+        <a href="/blog/">블로그</a>
+        <span aria-hidden="true">/</span>
+        <a href={`/blog/category/${categorySlug(post.data.category)}/`}>{post.data.category}</a>
+      </nav>
       <h1>{post.data.title}</h1>
       <time datetime={post.data.date.toISOString()}>{date}</time>
       {
@@ -50,10 +54,17 @@ const date = post.data.date.toLocaleDateString('ko-KR', {
     padding-bottom: 24px;
     margin-bottom: 32px;
   }
-  .back {
+  .crumbs {
+    display: flex;
+    gap: 8px;
     font-size: 14px;
     color: var(--muted);
+  }
+  .crumbs a {
     text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--accent);
   }
   h1 {
     font-size: clamp(28px, 5vw, 40px);

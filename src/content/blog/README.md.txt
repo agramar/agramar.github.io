@@ -6,6 +6,7 @@
 title: 글 제목
 description: 목록에 보일 한 줄 요약 (선택)
 date: 2026-12-09
+category: Backend   # 카테고리 하나 (생략하면 General). 같은 이름끼리 묶입니다
 tags: [Java, Spring]
 draft: false   # true면 빌드에서 제외
 ---
