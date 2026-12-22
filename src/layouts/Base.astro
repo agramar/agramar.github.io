@@ -15,9 +15,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 // 홈 화면의 섹션 순서와 같습니다. 내용이 비어 있는 섹션은 메뉴에서도 빠집니다.
 const nav = [
+  { href: '/#experience', label: '경력', show: experience.length > 0 },
   { href: '/#projects', label: '프로젝트', show: projects.length > 0 },
   { href: '/apps/', label: '앱', show: (await getApps()).length > 0 },
-  { href: '/#experience', label: '경력', show: experience.length > 0 },
   { href: '/#about', label: '소개', show: true },
   { href: '/blog/', label: '블로그', show: (await getPosts()).length > 0 },
 ].filter((item) => item.show);
@@ -103,6 +103,7 @@ const nav = [
           </div>
           <div class="footer-links">
             {profile.links.email && <a class="btn primary" href={`mailto:${profile.links.email}`}>메일 보내기</a>}
+            {profile.links.resume && <a class="btn" href={profile.links.resume}>이력서</a>}
             <a class="btn" href={profile.links.github} rel="me">GitHub</a>
             {profile.links.linkedin && <a class="btn" href={profile.links.linkedin}>LinkedIn</a>}
           </div>

@@ -26,6 +26,7 @@ export const profile = {
     github: 'https://github.com/agramar',
     email: '', // TODO: 공개할 이메일 (비워 두면 숨김)
     linkedin: '', // TODO (비워 두면 숨김)
+    resume: '', // TODO: 이력서 PDF 주소. 예) public/resume.pdf 에 넣고 '/resume.pdf' (비워 두면 숨김)
   },
 };
 
