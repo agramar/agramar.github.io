@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/hahmlet": "^5.3.1",
     "astro": "^7.4.14"
   }
 }

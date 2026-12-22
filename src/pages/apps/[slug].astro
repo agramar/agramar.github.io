@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import Band from '../../components/Band.astro';
 import AppIcon from '../../components/AppIcon.astro';
 import { getApps, categorySlug } from '../../lib/content';
 import { statusLabel } from '../../content.config';
@@ -27,184 +28,153 @@ const buttons = linkDefs.flatMap(({ key, label }) => (links[key] ? [{ href: link
 
 <Base title={title} description={tagline}>
   <article>
-    <nav class="crumbs">
-      <a href="/apps/">앱</a>
-      <span aria-hidden="true">/</span>
-      <a href={`/apps/category/${categorySlug(category)}/`}>{category}</a>
-    </nav>
-
-    <header>
-      <AppIcon icon={icon} title={title} size={88} />
-      <div>
-        <h1>{title}</h1>
-        <p class="tagline">{tagline}</p>
-        <ul class="meta">
-          <li class={`status ${status}`}>{statusLabel[status]}</li>
-          {platforms.map((p) => <li>{p}</li>)}
-        </ul>
+    <Band>
+      <nav class="crumbs" aria-label="위치">
+        <a href="/apps/">앱</a>
+        <span aria-hidden="true">/</span>
+        <a href={`/apps/category/${categorySlug(category)}/`}>{category}</a>
+      </nav>
+      <div class="head">
+        <AppIcon icon={icon} title={title} size={96} />
+        <div>
+          <h1 class="page-title">{title}</h1>
+          <p class="page-lead">{tagline}</p>
+        </div>
       </div>
-    </header>
-
-    {
-      buttons.length > 0 && (
-        <div class="actions">
-          {buttons.map((b, i) => (
-            <a class:list={['btn', { primary: i === 0 }]} href={b.href} rel="noopener">
-              {b.label} ↗
-            </a>
-          ))}
-        </div>
-      )
-    }
-
-    {
-      screenshots.length > 0 && (
-        <div class="gallery" role="region" aria-label="스크린샷" tabindex="0">
-          {screenshots.map((s) => (
-            <a href={s.src.src} target="_blank" rel="noopener">
-              <Image src={s.src} alt={s.alt} height={520} />
-            </a>
-          ))}
-        </div>
-      )
-    }
-
-    <div class="prose">
-      <Content />
-    </div>
-
-    {
-      stack.length > 0 && (
-        <div class="stack">
-          <h2>사용 기술</h2>
-          <ul class="tags">
-            {stack.map((t) => (
-              <li>{t}</li>
+      {
+        buttons.length > 0 && (
+          <div class="actions">
+            {buttons.map((b, i) => (
+              <a class:list={['btn', { primary: i === 0 }]} href={b.href} rel="noopener">
+                {b.label}
+              </a>
             ))}
-          </ul>
+          </div>
+        )
+      }
+    </Band>
+
+    <div class="wrap">
+      {
+        screenshots.length > 0 && (
+          <div class="gallery" role="region" aria-label="스크린샷" tabindex="0">
+            {screenshots.map((s) => (
+              <a href={s.src.src} target="_blank" rel="noopener">
+                <Image src={s.src} alt={s.alt} height={520} />
+              </a>
+            ))}
+          </div>
+        )
+      }
+
+      <div class="body">
+        <div class="prose">
+          <Content />
         </div>
-      )
-    }
+        <dl class="facts">
+          <div>
+            <dt>상태</dt>
+            <dd class={`status ${status}`}>{statusLabel[status]}</dd>
+          </div>
+          {
+            platforms.length > 0 && (
+              <div>
+                <dt>플랫폼</dt>
+                <dd>{platforms.join(', ')}</dd>
+              </div>
+            )
+          }
+          {
+            stack.length > 0 && (
+              <div>
+                <dt>사용 기술</dt>
+                <dd>{stack.join(', ')}</dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+    </div>
   </article>
 </Base>
 
 <style>
-  article {
-    padding-top: 40px;
-  }
-  .crumbs {
+  .head {
     display: flex;
-    gap: 8px;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .crumbs a {
-    text-decoration: none;
-  }
-  .crumbs a:hover {
-    color: var(--accent);
-  }
-  header {
-    display: flex;
-    gap: 24px;
+    gap: 28px;
     align-items: center;
-    margin: 20px 0 28px;
   }
-  h1 {
-    font-size: clamp(28px, 5vw, 40px);
-    margin: 0;
-  }
-  .tagline {
-    margin: 4px 0 12px;
-    color: var(--muted);
-    font-size: 18px;
-  }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .meta li {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    padding: 2px 9px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--muted);
-  }
-  .meta .status {
-    font-family: var(--font);
-    font-weight: 700;
-    border-color: transparent;
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-  .meta .status.wip {
-    background: color-mix(in srgb, #e5a50a 18%, transparent);
-    color: #b7791f;
-  }
-  .meta .status.archived {
-    background: var(--line);
-  }
-
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 36px;
-  }
-  .btn {
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 10px 18px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-  }
-  .btn:hover {
-    border-color: var(--accent);
-  }
-  .btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
+    margin-top: 32px;
   }
 
   .gallery {
     display: flex;
-    gap: 14px;
+    gap: 20px;
+    margin-top: 48px;
+    padding-bottom: 14px;
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 12px;
-    margin-bottom: 36px;
+    scroll-snap-type: x proximity;
   }
   .gallery a {
     flex: none;
+    max-width: 100%;
     scroll-snap-align: start;
   }
   .gallery :global(img) {
     display: block;
-    height: min(520px, 60vh);
     width: auto;
-    border-radius: 12px;
+    height: auto;
+    max-height: min(520px, 70vh);
+    border-radius: 10px;
     border: 1px solid var(--line);
   }
 
-
-  .stack h2 {
-    font-size: 22px;
-    margin: 2em 0 12px;
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) minmax(0, 1fr);
+    gap: 48px 80px;
+    padding-block: 56px 120px;
+  }
+  .facts {
+    margin: 0;
+  }
+  .facts > div {
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .facts dt {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .facts dd {
+    margin: 2px 0 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text);
   }
 
-  @media (max-width: 600px) {
-    header {
+  @media (max-width: 860px) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 32px 80px;
+    }
+    /* 좁은 화면에서는 상태·플랫폼을 본문보다 먼저 보여 줍니다. */
+    .facts {
+      order: -1;
+    }
+    .gallery {
+      margin-top: 32px;
+    }
+  }
+  @media (max-width: 680px) {
+    .head {
       flex-direction: column;
       align-items: flex-start;
-      gap: 16px;
+      gap: 18px;
     }
   }
 </style>
