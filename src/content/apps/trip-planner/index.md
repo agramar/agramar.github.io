@@ -9,7 +9,7 @@ stack: [Java, Spring MVC, jQuery]
 links:
   github: https://github.com/agramar
 date: 2017-09-01
-draft: false
+draft: true
 ---
 
 ## 소개

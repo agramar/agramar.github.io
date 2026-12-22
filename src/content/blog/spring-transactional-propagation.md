@@ -5,7 +5,7 @@ description: REQUIRED와 REQUIRES_NEW의 차이, 그리고 자주 하는 실수
 date: 2026-11-20
 category: Backend
 tags: [Spring, Java, Transaction]
-draft: false
+draft: true
 ---
 
 트랜잭션 안에서 다른 트랜잭션 메서드를 호출하면 어떻게 될까요? 이걸 정하는 게 **전파(propagation)** 옵션입니다.

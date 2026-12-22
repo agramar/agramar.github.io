@@ -1,5 +1,9 @@
 // 사이트에 보이는 모든 개인 정보는 이 파일 하나에서 관리합니다.
 // TODO 표시가 있는 항목은 예시 값이니 실제 내용으로 바꿔 주세요.
+// 경력과 프로젝트에 draft: true 를 넣으면 개발 서버에서만 보이고 배포 사이트에서는 숨겨집니다.
+
+const published = <T extends { draft?: boolean }>(items: T[]) =>
+  items.filter((item) => import.meta.env.DEV || !item.draft);
 
 export const profile = {
   name: 'AGRAMAR', // TODO: 실명 또는 표시할 이름
@@ -32,10 +36,11 @@ export type Experience = {
   summary: string;
   highlights: string[];
   stack: string[];
+  draft?: boolean;
 };
 
-// TODO: 실제 경력으로 교체 (최신순)
-export const experience: Experience[] = [
+// TODO: 실제 경력으로 교체 (최신순)하고 draft 를 지우기
+export const experience = published<Experience>([
   {
     company: '회사 이름',
     role: '백엔드 개발자',
@@ -46,6 +51,7 @@ export const experience: Experience[] = [
       '주도한 설계나 도입한 기술',
     ],
     stack: ['Java', 'Spring Boot', 'MySQL'],
+    draft: true,
   },
   {
     company: '이전 회사',
@@ -54,8 +60,9 @@ export const experience: Experience[] = [
     summary: '담당한 서비스와 팀에서의 역할.',
     highlights: ['Spark 기반 추천 파이프라인 구축'],
     stack: ['Spark', 'Hadoop', 'Scala'],
+    draft: true,
   },
-];
+]);
 
 export type Project = {
   title: string;
@@ -63,27 +70,31 @@ export type Project = {
   stack: string[];
   year: string;
   links?: { label: string; href: string }[];
+  draft?: boolean;
 };
 
-// TODO: 실제 프로젝트로 교체
-export const projects: Project[] = [
+// TODO: 실제 프로젝트로 교체하고 draft 를 지우기
+export const projects = published<Project>([
   {
     title: '프로젝트 이름',
     description: '무엇을 왜 만들었고, 어떤 문제를 어떻게 풀었는지 두세 줄로.',
     stack: ['Spring Boot', 'Redis'],
     year: '2025',
     links: [{ label: 'GitHub', href: 'https://github.com/agramar' }],
+    draft: true,
   },
   {
     title: '두 번째 프로젝트',
     description: '프로젝트 설명.',
     stack: ['Spark', 'Elasticsearch'],
     year: '2023',
+    draft: true,
   },
   {
     title: '세 번째 프로젝트',
     description: '프로젝트 설명.',
     stack: ['Kotlin'],
     year: '2022',
+    draft: true,
   },
-];
+]);

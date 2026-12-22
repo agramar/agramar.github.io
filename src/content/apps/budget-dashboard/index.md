@@ -16,7 +16,7 @@ links:
   github: https://github.com/agramar
 date: 2026-10-02
 featured: false
-draft: false
+draft: true
 ---
 
 ## 소개
