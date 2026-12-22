@@ -9,6 +9,16 @@ import { getApps, getPosts } from '../lib/content';
 const recent = (await getPosts()).slice(0, 5);
 // 첫 번째 앱(featured: true 우선)은 크게, 나머지는 작게 보여 줍니다.
 const [leadApp, ...otherApps] = (await getApps()).slice(0, 4);
+
+// 첫 화면 버튼. 있는 것 중 맨 앞의 하나를 구릿빛으로 강조합니다.
+const { email, resume, github } = profile.links;
+const actions = [
+  { label: '연락하기', href: email && `mailto:${email}` },
+  { label: '이력서', href: resume },
+  // 연락처도 이력서도 없을 때만, 강조할 버튼으로 씁니다.
+  { label: '경력 보기', href: !email && !resume && experience.length > 0 && '#experience' },
+  { label: 'GitHub', href: github },
+].flatMap(({ label, href }) => (href ? [{ label, href }] : []));
 ---
 
 <Base>
@@ -17,19 +27,47 @@ const [leadApp, ...otherApps] = (await getApps()).slice(0, 4);
       <p class="hello">안녕하세요, {profile.role} <strong>{profile.name}</strong>입니다.</p>
       <h1>{profile.headline.split('\n').map((line) => <span>{line}</span>)}</h1>
       <div class="cta">
-        {
-          projects.length > 0 ? (
-            <a class="btn primary" href="#projects">프로젝트 보기</a>
-          ) : (
-            leadApp && <a class="btn primary" href="#apps">앱 보기</a>
-          )
-        }
-        {profile.links.email && <a class="btn" href={`mailto:${profile.links.email}`}>연락하기</a>}
-        <a class:list={['btn', { primary: projects.length === 0 && !leadApp }]} href={profile.links.github}>GitHub</a>
+        {actions.map((a, i) => <a class:list={['btn', { primary: i === 0 }]} href={a.href}>{a.label}</a>)}
       </div>
       <Strata />
     </div>
   </div>
+
+  {
+    experience.length > 0 && (
+      <section id="experience" class="wrap section">
+        <div class="section-head">
+          <h2 class="section-title">경력</h2>
+        </div>
+        <ol class="experience">
+          {experience.map((e) => (
+            <li>
+              <div class="where">
+                <h3>{e.company}</h3>
+                <p>{e.role}</p>
+                <p class="period">{e.period}</p>
+              </div>
+              <div class="what">
+                <p class="summary">{e.summary}</p>
+                {e.highlights.length > 0 && (
+                  <ul class="highlights">
+                    {e.highlights.map((h) => (
+                      <li>{h}</li>
+                    ))}
+                  </ul>
+                )}
+                <ul class="tags">
+                  {e.stack.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
 
   {
     projects.length > 0 && (
@@ -83,42 +121,6 @@ const [leadApp, ...otherApps] = (await getApps()).slice(0, 4);
             ))}
           </div>
         )}
-      </section>
-    )
-  }
-
-  {
-    experience.length > 0 && (
-      <section id="experience" class="wrap section">
-        <div class="section-head">
-          <h2 class="section-title">경력</h2>
-        </div>
-        <ol class="experience">
-          {experience.map((e) => (
-            <li>
-              <div class="where">
-                <h3>{e.company}</h3>
-                <p>{e.role}</p>
-                <p class="period">{e.period}</p>
-              </div>
-              <div class="what">
-                <p class="summary">{e.summary}</p>
-                {e.highlights.length > 0 && (
-                  <ul class="highlights">
-                    {e.highlights.map((h) => (
-                      <li>{h}</li>
-                    ))}
-                  </ul>
-                )}
-                <ul class="tags">
-                  {e.stack.map((t) => (
-                    <li>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ol>
       </section>
     )
   }
@@ -270,7 +272,7 @@ const [leadApp, ...otherApps] = (await getApps()).slice(0, 4);
     padding-block: 88px;
     background: var(--accent-soft);
   }
-  /* 프로젝트·앱·경력이 모두 비어 소개가 첫 화면 바로 아래에 올 때 */
+  /* 경력·프로젝트·앱이 모두 비어 소개가 첫 화면 바로 아래에 올 때 */
   .hero + .about {
     margin-top: 0;
   }

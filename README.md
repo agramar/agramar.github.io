@@ -15,7 +15,7 @@ npm run preview  # 빌드 결과 미리보기
 
 | 무엇을 | 어디서 |
 |---|---|
-| 이름, 소개, 기술 스택, 링크 | `src/data/profile.ts` → `profile` |
+| 이름, 소개, 기술 스택, 이메일·이력서·링크 | `src/data/profile.ts` → `profile` |
 | 경력 | `src/data/profile.ts` → `experience` (`draft: true` 면 배포 사이트에서 숨김) |
 | 프로젝트 | `src/data/profile.ts` → `projects` (`draft: true` 면 배포 사이트에서 숨김) |
 | 앱 전시 | `src/content/apps/<앱이름>/index.md` + 아이콘·스크린샷 이미지 (`example-app` 폴더를 복사해서 시작) |
