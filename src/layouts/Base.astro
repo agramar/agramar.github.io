@@ -2,6 +2,7 @@
 import '@fontsource-variable/hahmlet';
 import '../styles/global.css';
 import { profile, experience, projects } from '../data/profile';
+import { getApps, getPosts } from '../lib/content';
 
 interface Props {
   title?: string;
@@ -15,10 +16,10 @@ const path = Astro.url.pathname;
 // 홈 화면의 섹션 순서와 같습니다. 내용이 비어 있는 섹션은 메뉴에서도 빠집니다.
 const nav = [
   { href: '/#projects', label: '프로젝트', show: projects.length > 0 },
-  { href: '/apps/', label: '앱', show: true },
+  { href: '/apps/', label: '앱', show: (await getApps()).length > 0 },
   { href: '/#experience', label: '경력', show: experience.length > 0 },
   { href: '/#about', label: '소개', show: true },
-  { href: '/blog/', label: '블로그', show: true },
+  { href: '/blog/', label: '블로그', show: (await getPosts()).length > 0 },
 ].filter((item) => item.show);
 ---
 

@@ -23,7 +23,7 @@ links:                        # 있는 것만 적으면 버튼으로 표시됩�
   # download: https://github.com/agramar/<repo>/releases/latest
 date: 2026-12-01
 featured: true                # true면 목록과 홈에서 맨 앞에 표시
-draft: false
+draft: true
 ---
 
 ## 소개

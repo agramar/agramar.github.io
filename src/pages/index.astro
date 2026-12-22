@@ -25,7 +25,7 @@ const [leadApp, ...otherApps] = (await getApps()).slice(0, 4);
           )
         }
         {profile.links.email && <a class="btn" href={`mailto:${profile.links.email}`}>연락하기</a>}
-        <a class="btn" href={profile.links.github}>GitHub</a>
+        <a class:list={['btn', { primary: projects.length === 0 && !leadApp }]} href={profile.links.github}>GitHub</a>
       </div>
       <Strata />
     </div>
@@ -269,6 +269,10 @@ const [leadApp, ...otherApps] = (await getApps()).slice(0, 4);
     margin-top: 104px;
     padding-block: 88px;
     background: var(--accent-soft);
+  }
+  /* 프로젝트·앱·경력이 모두 비어 소개가 첫 화면 바로 아래에 올 때 */
+  .hero + .about {
+    margin-top: 0;
   }
   .about .wrap {
     display: grid;

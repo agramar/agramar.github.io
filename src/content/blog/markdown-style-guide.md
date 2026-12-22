@@ -5,7 +5,7 @@ description: 이 블로그에서 쓸 수 있는 마크다운 요소와 실제로
 date: 2026-11-01
 category: Guide
 tags: [Markdown, Guide]
-draft: false
+draft: true
 ---
 
 이 글은 블로그 글에서 쓸 수 있는 요소가 실제로 어떻게 보이는지 확인하는 용도입니다.

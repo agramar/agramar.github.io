@@ -15,7 +15,7 @@ links:
   download: https://github.com/agramar
 date: 2025-08-14
 featured: false
-draft: false
+draft: true
 ---
 
 ## 소개

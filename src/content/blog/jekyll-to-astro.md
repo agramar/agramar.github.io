@@ -5,7 +5,7 @@ description: 8년 된 블로그를 버리고 새로 만들면서 내린 결정�
 date: 2026-12-10
 category: Dev Log
 tags: [Astro, Jekyll, GitHub Pages]
-draft: false
+draft: true
 ---
 
 2017년부터 쓰던 Jekyll 블로그를 정리하고, Astro로 포트폴리오 사이트를 새로 만들었습니다.
