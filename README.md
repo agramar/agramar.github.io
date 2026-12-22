@@ -21,6 +21,9 @@ npm run preview  # 빌드 결과 미리보기
 | 앱 전시 | `src/content/apps/<앱이름>/index.md` + 아이콘·스크린샷 이미지 (`example-app` 폴더를 복사해서 시작) |
 | 블로그 글 | `src/content/blog/*.md` (작성법: `src/content/blog/README.md.txt`) |
 | 색상, 폰트 | `src/styles/global.css` 의 CSS 변수 |
+| 홈의 대표 앱 | 앱 `index.md` 에서 `featured: true` (맨 앞의 앱 하나가 크게 표시됨) |
+
+홈의 "연도별 기록" 차트는 프로젝트의 `year`, 앱과 글의 `date`, 경력의 `period` 를 읽어 자동으로 그려집니다.
 
 ## 배포
 

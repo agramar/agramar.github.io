@@ -1,0 +1,305 @@
+---
+/**
+ * 연도별 기록. 프로젝트·앱·글 하나가 블록 하나이고, 해마다 지층처럼 쌓입니다.
+ * 아래쪽 막대는 경력 기간입니다. 콘텐츠를 추가하면 빌드할 때 자동으로 반영됩니다.
+ */
+import { experience, projects } from '../data/profile';
+import { getApps, getPosts } from '../lib/content';
+
+type Item = { kind: 'project' | 'app' | 'post'; title: string; year: number; href: string };
+
+const kindLabel = { project: '프로젝트', app: '앱', post: '글' } as const;
+const now = new Date().getFullYear();
+
+const items: Item[] = [
+  ...projects.flatMap((p, i) => {
+    const year = Number(p.year.match(/\d{4}/)?.[0]);
+    return year ? [{ kind: 'project' as const, title: p.title, year, href: `#project-${i + 1}` }] : [];
+  }),
+  ...(await getApps()).map((a) => ({
+    kind: 'app' as const,
+    title: a.data.title,
+    year: a.data.date.getFullYear(),
+    href: `/apps/${a.id}/`,
+  })),
+  ...(await getPosts()).map((p) => ({
+    kind: 'post' as const,
+    title: p.data.title,
+    year: p.data.date.getFullYear(),
+    href: `/blog/${p.id}/`,
+  })),
+];
+
+// '2021 — 현재', '2017 — 2021' 같은 기간 표기에서 연도만 읽습니다. 끝 연도가 없으면 현재까지로 봅니다.
+const spans = experience.flatMap((e) => {
+  const [from, to] = (e.period.match(/\d{4}/g) ?? []).map(Number);
+  if (!from) return [];
+  const ongoing = /현재|재직|now|present/i.test(e.period);
+  return [{ company: e.company, role: e.role, period: e.period, from, to: ongoing ? now : (to ?? from), ongoing }];
+});
+
+const first = Math.min(now, ...items.map((i) => i.year), ...spans.map((s) => s.from));
+const last = Math.max(now, ...items.map((i) => i.year));
+const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+const columns = years.map((year) => ({ year, items: items.filter((i) => i.year === year) }));
+const tallest = Math.max(1, ...columns.map((c) => c.items.length));
+// 한 해에 많이 쌓일수록 블록을 얇게 해서 전체 높이를 비슷하게 유지합니다.
+const block = Math.max(8, Math.min(22, Math.floor(176 / tallest)));
+
+const kinds = (['project', 'app', 'post'] as const)
+  .map((kind) => ({ kind, count: items.filter((i) => i.kind === kind).length }))
+  .filter((k) => k.count > 0);
+
+// 한 회사를 떠난 해에 다음 회사에 들어갔다면, 그 해를 반씩 나눠 막대가 겹치지 않게 합니다.
+const bars = spans.map((s) => {
+  const start = s.from - first + (spans.some((o) => o !== s && o.to === s.from) ? 0.5 : 0);
+  const end = s.to - first + (!s.ongoing && spans.some((o) => o !== s && o.from === s.to) ? 0.5 : 1);
+  return { ...s, left: (start / years.length) * 100, width: ((end - start) / years.length) * 100 };
+});
+---
+
+{
+  items.length + bars.length > 0 && (
+    <section class:list={['strata', { dense: years.length > 8 }]} style={`--n:${years.length};--block:${block}px`}>
+      <div class="head">
+        <h2>연도별 기록</h2>
+        <ul class="legend">
+          {kinds.map((k) => (
+            <li>
+              <span class={`key ${k.kind}`} />
+              {kindLabel[k.kind]} {k.count}
+            </li>
+          ))}
+          {bars.length > 0 && (
+            <li>
+              <span class="key career" />
+              경력
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <ol class="plot">
+        {columns.map((c, x) => (
+          <li class:list={['col', { end: x >= years.length / 2 }]} style={`--x:${x}`}>
+            <ul class="stack">
+              {c.items.map((i) => (
+                <li>
+                  <a class={`block ${i.kind}`} href={i.href}>
+                    <span class="tip">
+                      <strong>{i.title}</strong>
+                      <span>
+                        {kindLabel[i.kind]}, {i.year}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <span class:list={['year', { now: c.year === now }]}>{c.year}</span>
+          </li>
+        ))}
+      </ol>
+
+      {bars.length > 0 && (
+        <ul class="careers" aria-label="경력 기간">
+          {bars.map((b) => (
+            <li style={`left:${b.left}%;width:${b.width}%`}>
+              <a href="#experience">
+                {b.company}
+                <span class="role">{b.role}</span>
+                <span class="sr-only">{b.period}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 24px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  ul,
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .key {
+    width: 14px;
+    height: 10px;
+    border-radius: 2px;
+  }
+  .project {
+    background: var(--kind-project);
+  }
+  .app {
+    background: var(--kind-app);
+  }
+  .post {
+    background: var(--kind-post);
+  }
+  .key.career {
+    background: var(--band-raised);
+    box-shadow: inset 0 0 0 1px var(--muted);
+  }
+
+  .plot {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    margin-top: 20px;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column-reverse;
+    border-bottom: 1px solid var(--muted);
+    padding-bottom: 2px;
+  }
+  /* 블록 사이 간격은 링크 안쪽 여백으로 만들어서, 간격까지 클릭할 수 있습니다. */
+  .stack a {
+    display: block;
+    position: relative;
+    height: calc(var(--block) + 2px);
+    padding: 1px;
+    background-clip: content-box;
+  }
+  .stack a:hover,
+  .stack a:focus-visible {
+    filter: brightness(1.2);
+    z-index: 2;
+  }
+  .tip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    width: max-content;
+    max-width: 300px;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    background: #f3f5f3;
+    color: #14211f;
+    font-size: 15px;
+    line-height: 1.45;
+    pointer-events: none;
+  }
+  .tip strong {
+    display: block;
+  }
+  .tip span {
+    color: #53635f;
+  }
+  .end .tip {
+    left: auto;
+    right: 0;
+  }
+  .stack a:focus-visible .tip {
+    display: block;
+  }
+  @media (hover: hover) {
+    .stack a:hover .tip {
+      display: block;
+    }
+  }
+  .year {
+    padding-top: 6px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .year.now {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .careers {
+    position: relative;
+    height: 34px;
+    margin-top: 10px;
+  }
+  .careers li {
+    position: absolute;
+    inset-block: 0;
+    padding: 0 1px;
+  }
+  .careers a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    padding: 0 12px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--band-raised);
+    font-size: 14.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .careers a:hover {
+    background: var(--band-line);
+  }
+  .role {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  @media (max-width: 680px) {
+    .year {
+      font-size: 12px;
+    }
+    .dense .col:nth-child(even) .year:not(.now) {
+      visibility: hidden;
+    }
+    .careers a {
+      padding: 0 8px;
+      font-size: 14px;
+    }
+    .role {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stack li {
+      animation: settle 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+      animation-delay: calc(var(--x) * 45ms);
+    }
+    @keyframes settle {
+      from {
+        opacity: 0;
+        transform: translateY(-28px);
+      }
+    }
+  }
+</style>

@@ -28,14 +28,15 @@ const { icon, title, size = 56 } = Astro.props;
     flex: none;
     border-radius: 22%;
     object-fit: cover;
-    border: 1px solid var(--line);
   }
   .fallback {
     display: grid;
     place-items: center;
-    font-weight: 800;
-    font-size: calc(var(--s) * 0.42);
-    color: var(--accent);
-    background: var(--accent-soft);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: calc(var(--s) * 0.44);
+    line-height: 1;
+    color: var(--band-text);
+    background: var(--band);
   }
 </style>
