@@ -11,8 +11,8 @@ export const profile = {
   location: 'Seoul, Korea', // TODO
   headline: '화면부터 데이터까지,\n오래 가는 서비스를 만듭니다.',
   intro: [
-    '화면부터 서버, 데이터베이스까지 함께 다루는 풀스택 웹 개발자입니다.',
-    '여행 도메인과 데이터 서비스에서 경력을 쌓았고, 설계 원칙과 읽기 쉬운 코드를 중요하게 생각합니다.',
+    '웹 화면과 서버, 데이터베이스를 함께 다루는 풀스택 웹 개발자입니다.',
+    '여행 도메인과 데이터 서비스에서 경력을 쌓았고, 요즘은 AI를 활용해 서비스를 만드는 일에 관심이 많습니다.',
   ],
   skills: [
     { group: 'Language', items: ['JavaScript', 'TypeScript', 'Java', 'Kotlin', 'SQL'] },
