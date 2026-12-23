@@ -25,10 +25,10 @@ const { email, resume, github, linkedin } = profile.links;
 
 // 내용이 비어 있는 항목은 메뉴에서도 빠집니다.
 const nav = [
+  { href: '/#about', label: '소개', show: true },
   { href: '/#experience', label: '경력', show: experience.length > 0 },
   { href: '/#projects', label: '프로젝트', show: projects.length > 0 },
   { href: '/apps/', label: '앱', show: apps.length > 0, count: apps.length },
-  { href: '/#about', label: '소개', show: true },
 ].filter((item) => item.show);
 
 const categories = [

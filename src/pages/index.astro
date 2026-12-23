@@ -11,7 +11,7 @@ const recent = (await getPosts()).slice(0, 5);
 // 첫 번째 앱(featured: true 우선)은 크게, 나머지는 작게 보여 줍니다.
 const [leadApp, ...otherApps] = (await getApps()).slice(0, 4);
 
-// 본문에 넣을 경력·프로젝트·글이 하나도 없으면 두 단으로 나누지 않고 앱과 소개를 넓게 씁니다.
+// 본문에 넣을 경력·프로젝트·글이 하나도 없으면 두 단으로 나누지 않고 앱을 넓게 보여 줍니다.
 const wide = experience.length + projects.length + recent.length === 0;
 
 // 첫 화면 버튼. 있는 것 중 맨 앞의 하나를 강조합니다.
@@ -26,17 +26,37 @@ const actions = [
 ---
 
 <Base>
-  <div class="wrap">
+  <div class="wrap home">
     <div class="hero">
       <p class="hello">안녕하세요, {profile.role} <strong>{profile.name}</strong>입니다.</p>
       <h1>{profile.headline.split('\n').map((line) => <span>{line}</span>)}</h1>
       <div class="cta">
         {actions.map((a, i) => <a class:list={['btn', { primary: i === 0 }]} href={a.href}>{a.label}</a>)}
       </div>
-      <Strata />
     </div>
 
-    <div class:list={['cols', { wide }]}>
+    <section id="about">
+      <div class="section-head">
+        <h2 class="section-title">소개</h2>
+      </div>
+      <div class="about">
+        <div class="intro">{profile.intro.map((p) => <p>{p}</p>)}</div>
+        <dl class="skills">
+          {
+            profile.skills.map((s) => (
+              <div>
+                <dt>{s.group}</dt>
+                <dd>{s.items.join(', ')}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <Strata />
+
+    <div class:list={['cols', { wide: wide || !leadApp }]}>
       {
         !wide && (
           <div class="col">
@@ -147,25 +167,6 @@ const actions = [
             </section>
           )
         }
-
-        <section id="about">
-          <div class="section-head">
-            <h2 class="section-title">소개</h2>
-          </div>
-          <div class="about">
-            <div class="intro">{profile.intro.map((p) => <p>{p}</p>)}</div>
-            <dl class="skills">
-              {
-                profile.skills.map((s) => (
-                  <div>
-                    <dt>{s.group}</dt>
-                    <dd>{s.items.join(', ')}</dd>
-                  </div>
-                ))
-              }
-            </dl>
-          </div>
-        </section>
       </div>
     </div>
   </div>
@@ -200,8 +201,9 @@ const actions = [
     gap: 10px;
     margin-top: 30px;
   }
-  .hero :global(.strata) {
-    margin-top: 56px;
+  .home > :global(.strata),
+  .cols {
+    margin-top: 64px;
   }
 
   .cols {
@@ -320,15 +322,15 @@ const actions = [
     margin: 0;
   }
   @media (min-width: 720px) {
-    .wide .about {
+    .about {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 56px;
     }
-    .wide .intro {
+    .intro {
       font-size: 18px;
     }
-    .wide .skills {
+    .skills {
       margin: 0;
     }
   }
