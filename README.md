@@ -19,11 +19,12 @@ npm run preview  # 빌드 결과 미리보기
 | 경력 | `src/data/profile.ts` → `experience` (`draft: true` 면 배포 사이트에서 숨김) |
 | 프로젝트 | `src/data/profile.ts` → `projects` (`draft: true` 면 배포 사이트에서 숨김) |
 | 앱 전시 | `src/content/apps/<앱이름>/index.md` + 아이콘·스크린샷 이미지 (`example-app` 폴더를 복사해서 시작) |
+| 브라우저에서 바로 실행되는 앱 | `public/<앱이름>/index.html` 에 넣고, 앱 `index.md` 의 `links.web` 을 `/<앱이름>/` 로 적기 (예: `tetris`). 개발 서버에서는 주소 끝에 `index.html` 을 붙여야 열립니다 |
 | 블로그 글 | `src/content/blog/*.md` (작성법: `src/content/blog/README.md.txt`) |
 | 색상, 폰트 | `src/styles/global.css` 의 CSS 변수 |
 | 홈의 대표 앱 | 앱 `index.md` 에서 `featured: true` (맨 앞의 앱 하나가 크게 표시됨) |
 
-홈의 "연도별 기록" 차트는 프로젝트의 `year`, 앱과 글의 `date`, 경력의 `period` 를 읽어 자동으로 그려집니다.
+홈의 "연도별 기록" 차트는 프로젝트의 `year`, 앱과 글의 `date`, 경력의 `period` 를 읽어 자동으로 그려집니다. 서로 다른 두 해 이상의 기록이 있을 때만 나타납니다.
 
 ## 배포
 
