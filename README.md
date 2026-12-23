@@ -22,7 +22,10 @@ npm run preview  # 빌드 결과 미리보기
 | 브라우저에서 바로 실행되는 앱 | `public/<앱이름>/index.html` 에 넣고, 앱 `index.md` 의 `links.web` 을 `/<앱이름>/` 로 적기 (예: `tetris`). 개발 서버에서는 주소 끝에 `index.html` 을 붙여야 열립니다 |
 | 블로그 글 | `src/content/blog/*.md` (작성법: `src/content/blog/README.md.txt`) |
 | 색상, 폰트 | `src/styles/global.css` 의 CSS 변수 |
+| 왼쪽 메뉴 | `src/layouts/Base.astro` (경력, 프로젝트, 앱, 글 분류는 내용이 있을 때만 자동으로 나타남) |
 | 홈의 대표 앱 | 앱 `index.md` 에서 `featured: true` (맨 앞의 앱 하나가 크게 표시됨) |
+
+어두운 화면이 기본이고, 방문자는 메뉴 위쪽의 해 모양 버튼으로 밝은 화면으로 바꿀 수 있습니다.
 
 홈의 "연도별 기록" 차트는 프로젝트의 `year`, 앱과 글의 `date`, 경력의 `period` 를 읽어 자동으로 그려집니다. 서로 다른 두 해 이상의 기록이 있을 때만 나타납니다.
 

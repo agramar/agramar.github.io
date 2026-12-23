@@ -1,23 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import Band from '../components/Band.astro';
 ---
 
 <Base title="페이지를 찾을 수 없습니다">
-  <Band>
-    <h1 class="page-title">페이지를 찾을 수 없습니다</h1>
-    <p class="page-lead">주소가 바뀌었거나 삭제된 페이지입니다.</p>
-    <div class="actions">
-      <a class="btn primary" href="/">홈으로 가기</a>
-    </div>
-  </Band>
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="page-title">페이지를 찾을 수 없습니다</h1>
+      <p class="page-lead">주소가 바뀌었거나 삭제된 페이지입니다.</p>
+    </header>
+    <a class="btn primary" href="/">홈으로 가기</a>
+  </div>
 </Base>
-
-<style>
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 32px;
-  }
-</style>
