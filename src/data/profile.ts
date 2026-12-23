@@ -16,11 +16,13 @@ export const profile = {
   ],
   skills: [
     { group: 'Language', items: ['JavaScript', 'TypeScript', 'Java', 'Kotlin', 'SQL'] },
-    { group: 'Frontend', items: ['React', 'Next.js'] },
+    { group: 'Frontend', items: ['React', 'Next.js', 'Redux Toolkit', 'Redux Saga'] },
     { group: 'Backend', items: ['Node.js', 'Spring Boot', 'Spring Batch', 'JPA'] },
     { group: 'Database', items: ['PostgreSQL', 'MySQL', 'SQL Server', 'Redis'] },
     { group: 'Data', items: ['Snowflake', 'Tableau', 'Kafka', 'Elasticsearch'] },
     { group: 'Infra', items: ['AWS', 'Docker', 'Linux', 'GitHub Actions'] },
+    { group: 'Test', items: ['JUnit', 'Jest'] },
+    { group: 'AI', items: ['AI 에이전트', 'AI 개발 환경(MCP, Skill)'] },
   ],
   links: {
     github: 'https://github.com/agramar',
