@@ -168,7 +168,7 @@ const bars = spans.map((s) => {
     background: var(--kind-post);
   }
   .key.career {
-    background: var(--band-raised);
+    background: var(--surface);
     box-shadow: inset 0 0 0 1px var(--muted);
   }
 
@@ -210,8 +210,8 @@ const bars = spans.map((s) => {
     max-width: 300px;
     padding: 10px 14px;
     border-radius: var(--radius);
-    background: #f3f5f3;
-    color: #14211f;
+    background: var(--text);
+    color: var(--bg);
     font-size: 15px;
     line-height: 1.45;
     pointer-events: none;
@@ -220,7 +220,7 @@ const bars = spans.map((s) => {
     display: block;
   }
   .tip span {
-    color: #53635f;
+    opacity: 0.8;
   }
   .end .tip {
     left: auto;
@@ -263,14 +263,14 @@ const bars = spans.map((s) => {
     padding: 0 12px;
     overflow: hidden;
     border-radius: 3px;
-    background: var(--band-raised);
+    background: var(--surface);
     font-size: 14.5px;
     font-weight: 600;
     white-space: nowrap;
     text-decoration: none;
   }
   .careers a:hover {
-    background: var(--band-line);
+    background: var(--surface-hover);
   }
   .role {
     font-weight: 400;
@@ -279,8 +279,11 @@ const bars = spans.map((s) => {
 
   @media (max-width: 680px) {
     .year {
+      white-space: nowrap;
       font-size: 12px;
     }
+    /* 한 해 걸러 하나씩, 그리고 올해 바로 앞은 숨겨서 숫자가 붙지 않게 합니다. */
+    .dense .col:has(+ .col .year.now) .year,
     .dense .col:nth-child(even) .year:not(.now) {
       visibility: hidden;
     }

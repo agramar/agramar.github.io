@@ -1,6 +1,5 @@
 ---
 import AppCard from './AppCard.astro';
-import Band from './Band.astro';
 import CategoryNav from './CategoryNav.astro';
 import { getApps, getCategories, categorySlug } from '../lib/content';
 
@@ -16,15 +15,14 @@ const apps = category ? all.filter((a) => categorySlug(a.data.category) === cate
 const current = categories.find((c) => c.slug === category);
 ---
 
-<Band>
+<div class="wrap">
+  <header class="page-head">
   <h1 class="page-title">{current ? current.name : '앱'}</h1>
   <p class="page-lead">
-    {current ? `${current.name} 카테고리의 앱 ${current.count}개` : '직접 기획하고 만든 애플리케이션들.'}
+    {current ? `${current.name} 분류의 앱 ${current.count}개` : '직접 기획하고 만든 애플리케이션들.'}
   </p>
   {categories.length > 0 && <CategoryNav base="/apps/" categories={categories} total={all.length} active={category} />}
-</Band>
-
-<div class="wrap list">
+  </header>
   {
     apps.length === 0 ? (
       <p class="muted">아직 등록된 앱이 없습니다.</p>
@@ -39,21 +37,9 @@ const current = categories.find((c) => c.slug === category);
 </div>
 
 <style>
-  .list {
-    padding-block: 56px 120px;
-  }
   .app-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 64px 40px;
-  }
-  @media (max-width: 680px) {
-    .list {
-      padding-block: 32px 80px;
-    }
-    .app-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 44px;
-    }
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 28px;
   }
 </style>

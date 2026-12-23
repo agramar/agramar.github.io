@@ -1,5 +1,4 @@
 ---
-import Band from './Band.astro';
 import PostList from './PostList.astro';
 import CategoryNav from './CategoryNav.astro';
 import { getPosts, getCategories, categorySlug } from '../lib/content';
@@ -16,25 +15,33 @@ const posts = category ? all.filter((p) => categorySlug(p.data.category) === cat
 const current = categories.find((c) => c.slug === category);
 ---
 
-<Band>
-  <h1 class="page-title">{current ? current.name : '블로그'}</h1>
-  <p class="page-lead">
-    {current ? `${current.name} 카테고리의 글 ${current.count}편` : '개발하며 배우고 정리한 것들.'}
-  </p>
-  {categories.length > 0 && <CategoryNav base="/blog/" categories={categories} total={all.length} active={category} />}
-</Band>
-
-<div class="wrap list">
-  <PostList posts={posts} />
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="page-title">{current ? current.name : '모든 글'}</h1>
+    <p class="page-lead">
+      {current ? `${current.name} 분류의 글 ${current.count}편` : '개발하며 배우고 정리한 것들.'}
+    </p>
+    {/* 넓은 화면에서는 왼쪽 메뉴에 같은 분류가 있습니다. */}
+    {
+      categories.length > 0 && (
+        <div class="narrow-cats">
+          <CategoryNav base="/blog/" categories={categories} total={all.length} active={category} />
+        </div>
+      )
+    }
+  </header>
+  <div class="list">
+    <PostList posts={posts} />
+  </div>
 </div>
 
 <style>
   .list {
-    padding-block: 32px 120px;
+    max-width: 760px;
   }
-  @media (max-width: 680px) {
-    .list {
-      padding-block: 12px 80px;
+  @media (min-width: 901px) {
+    .narrow-cats {
+      display: none;
     }
   }
 </style>

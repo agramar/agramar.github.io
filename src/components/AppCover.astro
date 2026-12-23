@@ -1,5 +1,5 @@
 ---
-/** 앱 스크린샷을 색 배경 위에 얹은 표지. 세로(휴대폰) 화면은 여러 장, 가로 화면은 한 장을 보여 줍니다. */
+/** 앱 스크린샷으로 만든 표지. 세로(휴대폰) 화면은 여러 장, 가로 화면은 한 장을 보여 줍니다. */
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import AppIcon from './AppIcon.astro';
@@ -30,26 +30,29 @@ const shots = screenshots.slice(0, portrait ? phones : 1);
 
 <style>
   .cover {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 5%;
     aspect-ratio: 16 / 10;
-    padding: 7% 7% 0;
     overflow: hidden;
-    border-radius: var(--radius);
-    background: var(--accent-soft);
+    background: var(--surface-hover);
   }
   .cover :global(img:not(.app-icon)) {
     display: block;
     width: 100%;
-    height: auto;
-    border-radius: 6px 6px 0 0;
-    box-shadow: 0 0 0 1px rgb(16 51 47 / 0.12), 0 12px 32px rgb(16 51 47 / 0.16);
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
   }
-  .cover.portrait :global(img) {
+  /* 세로(휴대폰) 화면은 여백을 두고 나란히 세웁니다. */
+  .cover.portrait {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5%;
+    padding: 7% 7% 0;
+  }
+  .cover.portrait :global(img:not(.app-icon)) {
     width: 34%;
-    border-radius: 12px 12px 0 0;
+    height: auto;
+    border-radius: 10px 10px 0 0;
   }
   .cover.portrait :global(img:nth-child(2)) {
     margin-top: 7%;
@@ -58,15 +61,15 @@ const shots = screenshots.slice(0, portrait ? phones : 1);
     margin-top: 14%;
   }
   .cover.empty {
-    align-items: center;
-    padding: 0;
+    display: grid;
+    place-items: center;
     container-type: inline-size;
   }
   .initial {
-    font-family: var(--display);
-    font-size: 42cqw;
+    font-size: 40cqw;
     font-weight: 700;
     line-height: 1;
-    color: color-mix(in srgb, var(--accent) 26%, transparent);
+    color: var(--muted);
+    opacity: 0.4;
   }
 </style>

@@ -6,8 +6,7 @@ interface Props {
 }
 
 const { posts } = Astro.props;
-const fmt = (d: Date) =>
-  d.toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' });
+const fmt = (d: Date) => d.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
 {
@@ -18,12 +17,13 @@ const fmt = (d: Date) =>
       {posts.map((post) => (
         <li>
           <a href={`/blog/${post.id}/`}>
-            <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
-            <span class="post-main">
-              <span class="post-title">{post.data.title}</span>
-              {post.data.description && <span class="post-desc">{post.data.description}</span>}
+            <span class="title">{post.data.title}</span>
+            {post.data.description && <span class="desc">{post.data.description}</span>}
+            <span class="meta">
+              <span class="cat">{post.data.category}</span>
+              <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+              {post.data.draft && <span>초안</span>}
             </span>
-            <span class="post-cat">{post.data.category}</span>
           </a>
         </li>
       ))}
@@ -34,60 +34,41 @@ const fmt = (d: Date) =>
 <style>
   .post-list {
     list-style: none;
-    padding: 0;
     margin: 0;
+    padding: 0;
   }
-  .post-list li {
+  li {
     border-top: 1px solid var(--line);
   }
-  .post-list li:first-child {
-    border-top: 0;
-  }
-  .post-list a {
-    display: grid;
-    grid-template-columns: 96px 1fr auto;
-    gap: 2px 32px;
-    padding-block: 24px;
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-block: 20px;
     text-decoration: none;
   }
-  time,
-  .post-cat {
-    padding-top: 3px;
-    font-size: 15px;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .post-title {
-    display: block;
+  .title {
     font-size: 20px;
     font-weight: 600;
-    line-height: 1.5;
+    line-height: 1.45;
     letter-spacing: -0.01em;
-    text-decoration: underline transparent 1px;
-    text-underline-offset: 5px;
-    transition: text-decoration-color 0.15s;
+    transition: color 0.15s;
   }
-  .post-list a:hover .post-title {
-    text-decoration-color: currentColor;
+  a:hover .title {
+    color: var(--accent);
   }
-  .post-desc {
-    display: block;
-    margin-top: 2px;
+  .desc {
     color: var(--muted);
   }
-  @media (max-width: 680px) {
-    .post-list a {
-      grid-template-columns: auto 1fr;
-      gap: 4px 14px;
-      padding-block: 20px;
-    }
-    .post-main {
-      grid-row: 2;
-      grid-column: 1 / -1;
-    }
-    .post-title {
-      font-size: 18px;
-    }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    margin-top: 2px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .cat {
+    color: var(--accent);
   }
 </style>
