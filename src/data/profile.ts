@@ -7,20 +7,20 @@ const published = <T extends { draft?: boolean }>(items: T[]) =>
 
 export const profile = {
   name: 'AGRAMAR', // TODO: 실명 또는 표시할 이름
-  role: 'Backend Engineer', // TODO
+  role: '풀스택 웹 개발자',
   location: 'Seoul, Korea', // TODO
-  headline: '데이터와 서버 사이에서\n오래 가는 시스템을 만듭니다.', // TODO
+  headline: '화면부터 데이터까지,\n오래 가는 서비스를 만듭니다.',
   intro: [
-    // TODO: 자기소개 문단
-    'Java·Spring 기반 백엔드와 대용량 데이터 처리를 주로 다룹니다.',
-    'Spark, Hadoop, Elasticsearch로 데이터 파이프라인을 만들었고, 설계 원칙과 읽기 쉬운 코드를 중요하게 생각합니다.',
+    '화면부터 서버, 데이터베이스까지 함께 다루는 풀스택 웹 개발자입니다.',
+    '여행 도메인과 데이터 서비스에서 경력을 쌓았고, 설계 원칙과 읽기 쉬운 코드를 중요하게 생각합니다.',
   ],
   skills: [
-    // TODO
-    { group: 'Language', items: ['Java', 'Kotlin', 'Scala', 'SQL'] },
-    { group: 'Backend', items: ['Spring Boot', 'Spring Batch', 'JPA', 'Redis'] },
-    { group: 'Data', items: ['Spark', 'Elasticsearch'] },
-    { group: 'Infra', items: ['Docker', 'Linux', 'GitHub Actions'] },
+    { group: 'Language', items: ['JavaScript', 'TypeScript', 'Java', 'Kotlin', 'SQL'] },
+    { group: 'Frontend', items: ['React', 'Next.js'] },
+    { group: 'Backend', items: ['Node.js', 'Spring Boot', 'Spring Batch', 'JPA'] },
+    { group: 'Database', items: ['PostgreSQL', 'MySQL', 'SQL Server', 'Redis'] },
+    { group: 'Data', items: ['Snowflake', 'Tableau', 'Kafka', 'Elasticsearch'] },
+    { group: 'Infra', items: ['AWS', 'Docker', 'Linux', 'GitHub Actions'] },
   ],
   links: {
     github: 'https://github.com/agramar',
