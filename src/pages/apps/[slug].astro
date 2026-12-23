@@ -16,6 +16,9 @@ const { app } = Astro.props;
 const { Content } = await render(app);
 const { title, tagline, category, icon, screenshots, platforms, status, stack, links } = app.data;
 
+// 가로·세로 화면이 섞여 있으면 좁은 화면에서 높이가 크게 어긋나므로, 높이를 화면 폭에 맞춥니다.
+const mixed = new Set(screenshots.map((s) => s.src.height > s.src.width)).size > 1;
+
 const linkDefs = [
   { key: 'web', label: '웹에서 열기' },
   { key: 'appStore', label: 'App Store' },
@@ -57,7 +60,7 @@ const buttons = linkDefs.flatMap(({ key, label }) => (links[key] ? [{ href: link
     <div class="wrap">
       {
         screenshots.length > 0 && (
-          <div class="gallery" role="region" aria-label="스크린샷" tabindex="0">
+          <div class:list={['gallery', { mixed }]} role="region" aria-label="스크린샷" tabindex="0">
             {screenshots.map((s) => (
               <a href={s.src.src} target="_blank" rel="noopener">
                 <Image src={s.src} alt={s.alt} height={520} />
@@ -131,6 +134,10 @@ const buttons = linkDefs.flatMap(({ key, label }) => (links[key] ? [{ href: link
     max-height: min(520px, 70vh);
     border-radius: 10px;
     border: 1px solid var(--line);
+  }
+
+  .gallery.mixed :global(img) {
+    max-height: min(520px, 70vh, 56vw);
   }
 
   .body {

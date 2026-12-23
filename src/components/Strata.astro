@@ -38,6 +38,9 @@ const spans = experience.flatMap((e) => {
   return [{ company: e.company, role: e.role, period: e.period, from, to: ongoing ? now : (to ?? from), ongoing }];
 });
 
+// 한 해의 기록만 있으면 비교할 것이 없으므로 차트를 그리지 않습니다.
+const recorded = new Set([...items.map((i) => i.year), ...spans.flatMap((s) => [s.from, s.to])]);
+
 const first = Math.min(now, ...items.map((i) => i.year), ...spans.map((s) => s.from));
 const last = Math.max(now, ...items.map((i) => i.year));
 const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
@@ -59,7 +62,7 @@ const bars = spans.map((s) => {
 ---
 
 {
-  items.length + bars.length > 0 && (
+  recorded.size > 1 && (
     <section class:list={['strata', { dense: years.length > 8 }]} style={`--n:${years.length};--block:${block}px`}>
       <div class="head">
         <h2>연도별 기록</h2>

@@ -32,7 +32,8 @@ const apps = defineCollection({
       stack: z.array(z.string()).default([]),
       links: z
         .object({
-          web: z.url().optional(),
+          // 이 사이트의 public/ 에 넣은 앱은 '/tetris/' 처럼 사이트 안 경로로 적습니다.
+          web: z.union([z.url(), z.string().regex(/^\/(?!\/)/)]).optional(),
           appStore: z.url().optional(),
           playStore: z.url().optional(),
           download: z.url().optional(),
