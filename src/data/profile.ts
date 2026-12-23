@@ -19,7 +19,7 @@ export const profile = {
     // TODO
     { group: 'Language', items: ['Java', 'Kotlin', 'Scala', 'SQL'] },
     { group: 'Backend', items: ['Spring Boot', 'Spring Batch', 'JPA', 'Redis'] },
-    { group: 'Data', items: ['Spark', 'Hadoop', 'Elasticsearch'] },
+    { group: 'Data', items: ['Spark', 'Elasticsearch'] },
     { group: 'Infra', items: ['Docker', 'Linux', 'GitHub Actions'] },
   ],
   links: {
