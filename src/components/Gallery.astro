@@ -1,0 +1,195 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+}
+
+const { images } = Astro.props;
+
+// 가로·세로 화면이 섞여 있으면 좁은 화면에서 높이가 크게 어긋나므로, 높이를 화면 폭에 맞춥니다.
+const mixed = new Set(images.map((s) => s.src.height > s.src.width)).size > 1;
+---
+
+{/* 스크립트가 없으면 그냥 옆으로 밀어 보는 목록으로 동작합니다. */}
+<div class:list={['gallery', { mixed }]}>
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      {
+        images.map((s, i) => (
+          <div class="swiper-slide" style={`--ratio:${s.src.width / s.src.height}`}>
+            <a href={s.src.src} target="_blank" rel="noopener" draggable="false">
+              <Image
+                src={s.src}
+                alt={s.alt}
+                height={520}
+                loading="eager"
+                fetchpriority={i === 0 ? 'high' : 'auto'}
+                draggable="false"
+              />
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  {
+    images.length > 1 && (
+      <div class="controls">
+        <div class="dots" />
+        <button class="arrow prev" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button class="arrow next" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  import Swiper from 'swiper';
+  import { A11y, Keyboard, Navigation, Pagination } from 'swiper/modules';
+  import 'swiper/css';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.gallery')) {
+    const find = (selector: string) => root.querySelector<HTMLElement>(selector);
+    const controls = find('.controls');
+    // 사진이 한 장이면 넘길 것이 없습니다.
+    if (!controls) continue;
+
+    new Swiper(find('.swiper')!, {
+      modules: [A11y, Keyboard, Navigation, Pagination],
+      slidesPerView: 'auto',
+      spaceBetween: 20,
+      speed: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300,
+      keyboard: { enabled: true },
+      navigation: { prevEl: find('.prev'), nextEl: find('.next'), addIcons: false },
+      pagination: { el: find('.dots'), clickable: true, bulletElement: 'button' },
+      a11y: {
+        containerMessage: '스크린샷',
+        prevSlideMessage: '이전 화면',
+        nextSlideMessage: '다음 화면',
+        firstSlideMessage: '첫 화면입니다',
+        lastSlideMessage: '마지막 화면입니다',
+        paginationBulletMessage: '{{index}}번째 화면으로 이동',
+      },
+      on: {
+        // 모든 사진이 한눈에 들어오면 버튼을 숨깁니다.
+        lock: () => (controls.hidden = true),
+        unlock: () => (controls.hidden = false),
+      },
+    });
+  }
+</script>
+
+<style>
+  .gallery {
+    --h: min(520px, 70vh);
+    margin-top: 8px;
+  }
+  .gallery.mixed {
+    --h: min(520px, 70vh, 56vw);
+  }
+  /* 이미지가 내려오기 전에도 자리가 정해지도록, 크기를 비율로 미리 계산합니다. */
+  .swiper .swiper-slide {
+    width: min(100%, calc(var(--h) * var(--ratio)));
+    height: auto;
+  }
+  .swiper-slide a {
+    display: block;
+    border-radius: var(--radius);
+  }
+  .swiper-slide a:focus-visible {
+    outline-offset: -2px;
+  }
+  .swiper-slide :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .swiper:not(:global(.swiper-initialized)) {
+    overflow-x: auto;
+  }
+  .swiper:not(:global(.swiper-initialized)) .swiper-slide:not(:last-child) {
+    margin-right: 20px;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 14px;
+  }
+  .controls[hidden] {
+    display: none;
+  }
+  .swiper:not(:global(.swiper-initialized)) + .controls {
+    visibility: hidden;
+  }
+  .dots {
+    display: flex;
+    margin: 0 auto 0 -9px;
+  }
+  .dots :global(button) {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: width 0.2s;
+  }
+  .dots :global(button.swiper-pagination-bullet-active) {
+    width: 40px;
+  }
+  .dots :global(button::before) {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--muted);
+    opacity: 0.55;
+    transition: width 0.2s;
+  }
+  .dots :global(button:hover::before) {
+    opacity: 1;
+  }
+  .dots :global(.swiper-pagination-bullet-active::before) {
+    width: 22px;
+    background: var(--accent);
+    opacity: 1;
+  }
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .arrow:hover {
+    background: var(--surface-hover);
+  }
+  .arrow:disabled {
+    color: var(--muted);
+    opacity: 0.45;
+    cursor: default;
+  }
+</style>
